@@ -3,6 +3,7 @@ window.PRACTICAL_DATA = {
   mockExams: [
     {
       id: "de-1",
+      excelFile: "excel_mau/De1.xlsx",
       title: "Đề thi mẫu số 1",
       time: "100 phút (Windows & PP: 30p | Word: 30p | Excel: 40p)",
       topic: "Thống kê Tài khoản Định danh Điện tử (VNeID)",
@@ -88,6 +89,7 @@ window.PRACTICAL_DATA = {
     },
     {
       id: "de-2",
+      excelFile: "excel_mau/De2.xlsx",
       title: "Đề thi mẫu số 2",
       time: "100 phút (Windows & PP: 30p | Word: 30p | Excel: 30p)",
       topic: "Các giai đoạn giãn cách / Back to School & Danh sách học sinh",
@@ -174,6 +176,7 @@ window.PRACTICAL_DATA = {
     },
     {
       id: "de-3",
+      excelFile: "excel_mau/De3.xlsx",
       title: "Đề thi mẫu số 3",
       time: "100 phút (Windows & PP: 30p | Word: 30p | Excel: 40p)",
       topic: "Tình hình Doanh thu / Hiện tượng Bom hàng & Thực phẩm nhập khẩu",
@@ -261,6 +264,7 @@ window.PRACTICAL_DATA = {
     },
     {
       id: "de-4",
+      excelFile: "excel_mau/De4.xlsx",
       title: "Đề thi mẫu số 4",
       time: "120 phút (Windows & PP: 30p | Word: 40p | Excel: 40p)",
       topic: "Mức độ ăn vặt giới trẻ / Tiêu dùng trách nhiệm & Chấm công Quý 1",

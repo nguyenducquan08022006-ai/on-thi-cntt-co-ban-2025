@@ -978,11 +978,18 @@
 
     contentEl.innerHTML = `
       <div class="card" style="margin-bottom:1rem;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.85rem;">
           <div>
             <h3 style="margin:0;">${escapeHtml(exam.title)}: ${escapeHtml(exam.topic)}</h3>
             <div class="text-muted text-sm">⏱️ ${escapeHtml(exam.time)} • Nhấp vào ảnh đề bên dưới để phóng to rõ nét</div>
           </div>
+          ${
+            exam.excelFile
+              ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(exam.excelFile)}" download>
+                   📥 Tải file Excel mẫu (Đề thô + Sheet Đáp án)
+                 </a>`
+              : ""
+          }
         </div>
         <div class="exam-pages-gallery">
           ${exam.images
