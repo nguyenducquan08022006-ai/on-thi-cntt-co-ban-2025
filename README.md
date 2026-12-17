@@ -1,5 +1,7 @@
 # 📚 Ôn Thi Chứng Chỉ Ứng Dụng CNTT Cơ Bản (Bách Khoa 2025)
 
+🌐 **Truy cập Website ôn thi trực tuyến tại đây:** https://nguyenducquan08022006-ai.github.io/on-thi-cntt-co-ban-2025/
+
 Website ôn luyện kiến thức & thi thử môn **Chứng chỉ Ứng dụng CNTT Cơ bản** theo tài liệu thực hành lưu hành nội bộ năm 2025 của **Trung tâm Kỹ thuật Điện toán – Trường ĐH Bách Khoa (ĐHQG-HCM)**.
 
 ## ✨ Tính năng chính
