@@ -904,7 +904,8 @@
 
     const tabs = [
       ...PRACTICAL.mockExams.map((ex) => ({ id: ex.id, label: `📄 ${ex.title}` })),
-      { id: "excel-14", label: "📊 Giải nhanh 14 Bài tập Excel (Phần 3)" }
+      { id: "excel-14", label: "📊 Giải 14 Bài Excel (Phần 3)" },
+      { id: "win-word-pp", label: "📘 Giải Bài tập Win – Word – PP (Phần 1, 2, 4)" }
     ];
 
     subtabsEl.innerHTML = tabs
@@ -913,6 +914,22 @@
           `<button type="button" class="subtab-btn ${activePracticalSubtab === t.id ? "active" : ""}" data-prac-tab="${t.id}">${escapeHtml(t.label)}</button>`
       )
       .join("");
+
+    if (activePracticalSubtab === "win-word-pp") {
+      contentEl.innerHTML = (PRACTICAL.topicExercises || [])
+        .map(
+          (grp) => `
+          <div class="card practical-part-card">
+            <h3>${escapeHtml(grp.part)}</h3>
+            <ul class="step-list">
+              ${grp.items.map((it) => `<li>${formatRich(it)}</li>`).join("")}
+            </ul>
+          </div>
+        `
+        )
+        .join("");
+      return;
+    }
 
     if (activePracticalSubtab === "excel-14") {
       contentEl.innerHTML = `
@@ -937,6 +954,27 @@
 
     const exam = PRACTICAL.mockExams.find((e) => e.id === activePracticalSubtab) || PRACTICAL.mockExams[0];
     if (!exam) return;
+
+    const answerTableHtml = exam.answerTable
+      ? `
+        <div class="card practical-part-card">
+          <h3>✅ Bảng Đáp số Mẫu Phần Excel (Tự dò kết quả sau khi nhập công thức)</h3>
+          <p class="text-muted text-sm" style="margin:0;">${escapeHtml(exam.answerTable.note)}</p>
+          <div class="excel-table-wrap">
+            <table class="excel-check-table">
+              <thead>
+                <tr>${exam.answerTable.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr>
+              </thead>
+              <tbody>
+                ${exam.answerTable.rows
+                  .map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`)
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `
+      : "";
 
     contentEl.innerHTML = `
       <div class="card" style="margin-bottom:1rem;">
@@ -981,6 +1019,8 @@
       `
         )
         .join("")}
+
+      ${answerTableHtml}
     `;
   }
 

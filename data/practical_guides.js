@@ -7,6 +7,20 @@ window.PRACTICAL_DATA = {
       time: "100 phút (Windows & PP: 30p | Word: 30p | Excel: 40p)",
       topic: "Thống kê Tài khoản Định danh Điện tử (VNeID)",
       pages: [75, 76, 77],
+      answerTable: {
+        note: "Bảng đáp số mẫu Phần III Excel – Đề 1 (để bạn tự dò kết quả sau khi gõ công thức, tính theo năm 2026) • Tổng Bảng 2: Công an phường = 4 | Công an quận = 2 | Tổ dân phố = 2",
+        headers: ["Dòng", "Mã ĐK (B)", "Nơi tiếp nhận (C)", "Tên CV (D)", "Ngày ĐK (E)", "Ngày trả KQ (F)", "Thứ (G)"],
+        rows: [
+          ["4", "TT2408TDP", "Tổ dân phố", "Tổ chức tiệc", "24/08/2026", "25/08/2026", "Thứ 3"],
+          ["5", "MT2108CAP", "Công an phường", "Mất trộm", "21/08/2026", "28/08/2026", "Thứ 6"],
+          ["6", "TT2608CAP", "Công an phường", "Tổ chức tiệc", "26/08/2026", "27/08/2026", "Thứ 5"],
+          ["7", "HS2708CAQ", "Công an quận", "Làm hồ sơ", "27/08/2026", "30/08/2026", "Chủ nhật"],
+          ["8", "HS2608CAP", "Công an phường", "Làm hồ sơ", "26/08/2026", "29/08/2026", "Thứ 7"],
+          ["9", "TT2007TDP", "Tổ dân phố", "Tổ chức tiệc", "20/07/2026", "21/07/2026", "Thứ 3"],
+          ["10", "HS1708CAP", "Công an phường", "Làm hồ sơ", "17/08/2026", "20/08/2026", "Thứ 5"],
+          ["11", "MT2608CAQ", "Công an quận", "Mất trộm", "26/08/2026", "02/09/2026", "Thứ 4"]
+        ]
+      },
       images: [
         { src: "assets/exams/de1_p1.png", caption: "Trang 75: Phần I - Windows & PowerPoint" },
         { src: "assets/exams/de1_p2.png", caption: "Trang 76: Phần II - Microsoft Word" },
@@ -78,6 +92,20 @@ window.PRACTICAL_DATA = {
       time: "100 phút (Windows & PP: 30p | Word: 30p | Excel: 30p)",
       topic: "Các giai đoạn giãn cách / Back to School & Danh sách học sinh",
       pages: [78, 79, 80],
+      answerTable: {
+        note: "Bảng đáp số mẫu Phần III Excel – Đề 2 (tính theo năm 2026) • Thống kê Bảng 2: Yếu = 1 | Trung bình = 3 | Khá = 2 | Giỏi = 2",
+        headers: ["Dòng", "Mã HS (B)", "Khối (C)", "Lớp (D)", "Ngày sinh (E)", "Tuổi (F)", "Giới tính (G)", "Điểm (H)", "Học lực (I)", "Ghi chú (J)"],
+        rows: [
+          ["4", "D2M0326", "2", "Lớp 2D", "26/03/2018", "7", "Nam", "6.5", "Trung bình", ""],
+          ["5", "B1M1001", "1", "Lớp 1B", "01/10/2019", "6", "Nam", "9.7", "Giỏi", "X"],
+          ["6", "B2F1229", "2", "Lớp 2B", "29/12/2018", "7", "Nữ", "5.7", "Trung bình", ""],
+          ["7", "E3M0618", "3", "Lớp 3E", "18/06/2017", "8", "Nam", "4.6", "Yếu", ""],
+          ["8", "A1F0510", "1", "Lớp 1A", "10/05/2019", "6", "Nữ", "8.8", "Khá", ""],
+          ["9", "C3F0708", "3", "Lớp 3C", "08/07/2017", "8", "Nữ", "6.3", "Trung bình", ""],
+          ["10", "E2F0416", "2", "Lớp 2E", "16/04/2018", "7", "Nữ", "8.9", "Khá", ""],
+          ["11", "B2M0110", "2", "Lớp 2B", "10/01/2018", "7", "Nam", "9.2", "Giỏi", "X"]
+        ]
+      },
       images: [
         { src: "assets/exams/de2_p1.png", caption: "Trang 78: Phần I - Windows & PowerPoint" },
         { src: "assets/exams/de2_p2.png", caption: "Trang 79: Phần II - Microsoft Word" },
@@ -150,6 +178,22 @@ window.PRACTICAL_DATA = {
       time: "100 phút (Windows & PP: 30p | Word: 30p | Excel: 40p)",
       topic: "Tình hình Doanh thu / Hiện tượng Bom hàng & Thực phẩm nhập khẩu",
       pages: [81, 82, 83],
+      answerTable: {
+        note: "Bảng đáp số mẫu Phần III Excel – Đề 3 • Thống kê Bảng 3: Bánh quy bơ = 30 | Kẹo Chocolate = 20 | Rượu vang = 22",
+        headers: ["Mã số (A)", "Tên hàng (B)", "Tên nước (C)", "SL (D)", "Đơn giá (E)", "Trị giá (F)", "Giảm giá (G)", "Ngày (H)", "Khuyến mãi (I)"],
+        rows: [
+          ["1BCGER10", "Bánh Chocolate", "Đức", "10", "8", "1,960,000", "0", "14", ""],
+          ["2BQMLA20", "Bánh quy bơ", "Malaysia", "20", "9", "1,800,000", "0", "21", ""],
+          ["2RVFRA5", "Rượu vang", "Pháp", "5", "12", "1,470,000", "0", "5", ""],
+          ["1NKUSA15", "Nho khô", "Mỹ", "15", "5", "1,537,500", "0", "11", "Tặng trà Lipton"],
+          ["1KCUSA20", "Kẹo Chocolate", "Mỹ", "20", "6", "2,460,000", "0", "30", ""],
+          ["2BCFRA30", "Bánh Chocolate", "Pháp", "30", "10", "7,350,000", "0", "28", ""],
+          ["1NKFRA10", "Nho khô", "Pháp", "10", "5", "1,225,000", "0", "10", ""],
+          ["1RVFRA12", "Rượu vang", "Pháp", "12", "14", "4,116,000", "205,800", "5", ""],
+          ["1BQMLA10", "Bánh quy bơ", "Malaysia", "10", "7", "700,000", "0", "24", ""],
+          ["2RVGER5", "Rượu vang", "Đức", "5", "12", "1,470,000", "0", "27", ""]
+        ]
+      },
       images: [
         { src: "assets/exams/de3_p1.png", caption: "Trang 81: Phần I - Windows & PowerPoint" },
         { src: "assets/exams/de3_p2.png", caption: "Trang 82: Phần II - Microsoft Word" },
@@ -221,6 +265,20 @@ window.PRACTICAL_DATA = {
       time: "120 phút (Windows & PP: 30p | Word: 40p | Excel: 40p)",
       topic: "Mức độ ăn vặt giới trẻ / Tiêu dùng trách nhiệm & Chấm công Quý 1",
       pages: [84, 85, 86],
+      answerTable: {
+        note: "Bảng gợi ý hệ số & đơn giá Phần III Excel – Đề 4 (Số ngày làm việc phụ thuộc ngày máy tính =TODAY() khi bạn mở file)",
+        headers: ["Dòng", "Mã NV (B)", "Phòng ban (C)", "Ngày bắt đầu (D)", "Công 1 ngày ($)", "Hệ số thưởng", "Công thức Thành tiền"],
+        rows: [
+          ["4", "KH125", "Kế hoạch", "18/02/2024", "28.8", "0.05 (loại 1)", "28.8 * Số_ngày * 1.05"],
+          ["5", "NS128", "Nhân sự", "11/01/2024", "19.3", "0.05 (loại 1)", "19.3 * Số_ngày * 1.05"],
+          ["6", "NS246", "Nhân sự", "10/02/2024", "19.3", "0 (loại 2)", "19.3 * Số_ngày * 1.00"],
+          ["7", "DA267", "Dự án", "10/02/2024", "35.2", "0 (loại 2)", "35.2 * Số_ngày * 1.00"],
+          ["8", "KH143", "Kế hoạch", "24/01/2024", "28.8", "0.05 (loại 1)", "28.8 * Số_ngày * 1.05"],
+          ["9", "DA121", "Dự án", "07/03/2024", "35.2", "0.05 (loại 1)", "35.2 * Số_ngày * 1.05"],
+          ["10", "NS221", "Nhân sự", "10/01/2024", "19.3", "0 (loại 2)", "19.3 * Số_ngày * 1.00"],
+          ["11", "DA123", "Dự án", "01/03/2024", "35.2", "0.05 (loại 1)", "35.2 * Số_ngày * 1.05"]
+        ]
+      },
       images: [
         { src: "assets/exams/de4_p1.png", caption: "Trang 84: Phần I - Windows & PowerPoint" },
         { src: "assets/exams/de4_p2.png", caption: "Trang 85: Phần II - Microsoft Word" },
@@ -297,6 +355,35 @@ window.PRACTICAL_DATA = {
     { id: 11, title: "Bài 11: Kết hợp cả VLOOKUP và HLOOKUP", summary: "Tên hàng: `=VLOOKUP(A2,$A$9:$D$12,2,0)`. Đơn giá: `=VLOOKUP(A2,$A$9:$D$12,4,0)`. ĐVT (Bảng 1B ngang): `=HLOOKUP(A2,$B$15:$E$18,3,0)`. Thành tiền (SL > 20 giảm 20%): `=D2*E2*IF(D2>20, 0.8, 1)`." },
     { id: 12, title: "Bài 12: Dò tìm gần đúng (Approximate Match - tham số cuối = 1)", summary: "Khi bảng dò là các **mốc ngày báo giá** hoặc **mốc điểm (0, 5, 7, 9)** đã sắp xếp tăng dần, phải dùng tham số cuối là **`1`** (hoặc `TRUE`): Đơn giá `=VLOOKUP(A2,$D$3:$E$8,2,1)`; Xếp loại `=VLOOKUP(C12,$F$12:$G$15,2,1)`." },
     { id: 13, title: "Bài 13 & 14: VLOOKUP cắt 2 ký tự đầu & Biểu đồ kết hợp (Combo Chart)", summary: "Bài 13: Dò bằng `LEFT(A2,2)` + giảm giá 2 tầng: `=D2*E2*IF(D2>40, 0.7, IF(D2>20, 0.8, 1))`. Bài 14 (2 loại biểu đồ trên 1 biểu đồ): Quét bảng USD & VND → **Insert → Combo Chart** → USD chọn `Clustered Column`, VND chọn `Line` và tích **Secondary Axis** (trục phụ bên phải vì VND hàng chục nghìn còn USD hàng chục!)." }
+  ],
+
+  topicExercises: [
+    {
+      part: "Phần 1: Giải 10 Bài tập Hệ điều hành Windows (Trang 3–5 PDF)",
+      items: [
+        "**Bài 1 – 4 (Desktop, Màn hình, Hệ thống, Taskbar):** Chuột phải ngoài Desktop → `View → Show desktop icons` (ẩn/hiện icon), `Sort by` (sắp xếp), bỏ tích `Auto arrange icons` để xếp icon thành hình tròn. Mở `Control Panel → Region → Additional settings → Date`: chỉnh Short date `yyyy/MM/dd`, First day of week `Monday`.",
+        "**Bài 5 – 7 (Cửa sổ, Recycle Bin, Cây thư mục):** Khôi phục 1 mục trong Recycle Bin: Chuột phải chọn `Restore`; xóa hẳn khỏi thùng rác: chọn `Delete`. Phím tắt tạo thư mục mới cực nhanh khi dựng cây thư mục lớn: **`Ctrl + Shift + N`**.",
+        "**Bài 8 – 9 (Tìm kiếm nâng cao & Đổi Icon Shortcut):** Trên ô Search của ổ `C:`: tìm ký tự thứ 2 là `s` gõ `name:~\"?s*\"` (hoặc `?s*.*`); tìm file `.dll` nhỏ hơn 50KB gõ `*.dll size:<50KB`. Tạo Shortcut cho Paint (`mspaint.exe`), WordPad (`wordpad.exe`), Calculator (`calc.exe`); đổi biểu tượng bằng `Chuột phải vào Shortcut → Properties → Change Icon → Browse` tới file `.ico`.",
+        "**Bài 10 (Soạn văn bản tiếng Việt trong Notepad):** Khi bấm `File → Save As`, bắt buộc chọn **Encoding: `UTF-8`** trước khi bấm Save để không bị mất dấu tiếng Việt."
+      ]
+    },
+    {
+      part: "Phần 2: Giải 13 Bài tập Microsoft Word (Trang 6–14 PDF)",
+      items: [
+        "**Bài 1 – 3 (Đổi thước sang Inch & Cài Font mặc định):** Vào `File → Options → Advanced → Display → Show measurements in units of: Inches`. Cài font mặc định `Arial 12`: nhấn `Ctrl + D` mở hộp thoại Font → chọn Arial, Size 12 → bấm **`Set As Default`**.",
+        "**Bài 4 – 7 (Text Effects, Drop Cap, Chia cột có đường kẻ giữa):** Hiệu ứng chữ `Outline, Shadow, Reflection, Glow` nằm ở nút chữ `A` phát sáng trên thẻ `Home`. Chia cột báo: bôi đen đoạn văn (chừa lại dòng Enter cuối cùng!) → `Layout → Columns → More Columns → Two → tích Line between`. Chữ rơi: `Insert → Drop Cap → Dropped`.",
+        "**Bài 8 – 10 (Đơn xác nhận, Mục lục Tab chấm chấm & Bảng phức tạp):** Mở hộp thoại `Paragraph → Tabs`: đặt vị trí dừng Tab, chọn `Right` và `Leader: 2 (....)` → `Set → OK`. Khi đang ở bên trong ô của Table, nhấn **`Ctrl + Tab`** để nhảy Tab chấm chấm! Xoay chữ dọc 90°/270° trong ô bảng bằng `Table Layout → Text Direction`.",
+        "**Bài 11 – 13 (Trái tim chen giữa 2 cột, SmartArt & Chart):** Ở Bài 11, chia đoạn văn thành 2 cột trước, sau đó vẽ hình Trái tim (`Insert → Shapes → Heart`) đặt đè vào đường ranh giới giữa 2 cột và chỉnh **`Wrap Text: Tight`** — chữ ở cả 2 cột sẽ tự uốn cong ôm theo hình trái tim! Ở Bài 13 dùng `SmartArt → Cycle → Block Cycle` (vòng đời muỗi) và `Pyramid → Basic Pyramid` (tháp dinh dưỡng)."
+      ]
+    },
+    {
+      part: "Phần 4: Giải 4 Bài tập Microsoft PowerPoint (Trang 22–24 PDF)",
+      items: [
+        "**Bài 1 & 2 (Theme, Footer trừ trang đầu & Hiệu ứng nối tiếp):** Vào `Insert → Header & Footer`: tích `Date and time`, `Slide number`, `Footer` và tích **`Don't show on title slide`** để không chèn vào Slide đầu tiên. Kèm âm thanh khi chuyển trang tại `Transitions → Sound`. Để hiệu ứng các đối tượng tự chạy nối tiếp nhau: mở `Animation Pane` → chọn `Start: After Previous`.",
+        "**Bài 3 (Menu Hyperlink tương tác & Hiệu ứng lặp vô hạn):** Tạo liên kết đến Slide khác trong cùng bài: Chuột phải vào nút → `Link (Hyperlink) → Place in This Document → chọn Slide 2, 3, 4`. Để hiệu ứng lặp liên tục cho đến khi qua Slide khác: nhấp đúp vào hiệu ứng trong `Animation Pane` → thẻ `Timing` → mục **`Repeat`** chọn **`Until End of Slide`**.",
+        "**Bài 4 (Chèn nhạc tình yêu phát xuyên suốt bài & ẩn biểu tượng loa):** Vào `Insert → Audio → Audio on My PC` → chọn biểu tượng chiếc loa → mở thẻ **`Playback`**: chọn `Start: Play Across Slides` (hoặc bấm `Play in Background`), tích **`Loop until Stopped`** và tích **`Hide During Show`**."
+      ]
+    }
   ],
 
   cheatSheets: [

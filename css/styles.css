@@ -1306,6 +1306,37 @@ kbd {
   font-weight: 600;
 }
 
+.excel-table-wrap {
+  overflow-x: auto;
+  margin-top: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.excel-check-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.excel-check-table th,
+.excel-check-table td {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.excel-check-table th {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.excel-check-table tr:nth-child(even) td {
+  background: var(--surface-alt);
+}
+
 .copy-mini-btn {
   border: 1px solid var(--border-strong);
   background: var(--surface-alt);
