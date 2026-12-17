@@ -1,0 +1,30 @@
+{
+  "name": "Ôn Thi CNTT Cơ Bản Bách Khoa 2025",
+  "short_name": "CNTT BK 2025",
+  "description": "300 câu trắc nghiệm CNTT cơ bản có giải thích chi tiết, cảnh báo bẫy đáp án, thi thử theo mã đề và giải 4 đề thực hành mẫu.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0369a1",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

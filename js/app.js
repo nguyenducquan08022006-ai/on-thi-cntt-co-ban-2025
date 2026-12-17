@@ -2,6 +2,7 @@
   "use strict";
 
   const STORAGE_KEY = "bk_cntt_2025_state_v1";
+  const ACTIVE_EXAM_KEY = "bk_cntt_2025_running_exam_v1";
   const LETTERS = ["A", "B", "C", "D"];
 
   const BANK = window.QUIZ_BANK || { modules: [], questions: [] };
@@ -14,6 +15,7 @@
   const defaultState = {
     theme: "light",
     playerName: "",
+    autoNext: false,
     answers: {},    // { [qid]: chosenOriginalIndex }
     mistakes: {},   // { [qid]: wrongCount }
     starred: {},    // { [qid]: true }
@@ -43,11 +45,75 @@
     presetTotal: 30,
     durationSec: 1800,
     remainingSec: 1800,
+    endTimestamp: 0,
     timerId: null,
     items: [], // [{ qid, optOrder: [..], pickedOrigIdx: null | number, flagged: false }]
     lastResult: null,
     reviewOnlyWrong: false
   };
+
+  let autoNextTimerId = null;
+
+  function saveRunningExamSession() {
+    if (!mockExam.running) return;
+    try {
+      sessionStorage.setItem(
+        ACTIVE_EXAM_KEY,
+        JSON.stringify({
+          code: mockExam.code,
+          presetTotal: mockExam.presetTotal,
+          durationSec: mockExam.durationSec,
+          endTimestamp: mockExam.endTimestamp,
+          items: mockExam.items
+        })
+      );
+    } catch (_) {}
+  }
+
+  function clearRunningExamSession() {
+    try {
+      sessionStorage.removeItem(ACTIVE_EXAM_KEY);
+    } catch (_) {}
+  }
+
+  function updateMobileFabAndDrawer() {
+    const fab = document.getElementById("mobileSheetFab");
+    const drawerGrid = document.getElementById("mobileDrawerGrid");
+    const drawerTitle = document.getElementById("mobileDrawerTitle");
+    if (!fab) return;
+
+    if (activeTab === "practice" && practice.filteredIds.length > 0) {
+      const doneInSet = practice.filteredIds.filter((id) => state.answers[id] !== undefined).length;
+      fab.textContent = `📋 Phiếu (${doneInSet}/${practice.filteredIds.length})`;
+      fab.classList.remove("hidden");
+      if (drawerTitle) drawerTitle.textContent = `Phiếu luyện tập (${doneInSet}/${practice.filteredIds.length} câu)`;
+      if (drawerGrid) {
+        drawerGrid.innerHTML = document.getElementById("practiceQuestionGrid").innerHTML;
+      }
+    } else if (activeTab === "exam" && mockExam.running) {
+      const ans = mockExam.items.filter((it) => it.pickedOrigIdx !== null).length;
+      fab.textContent = `📋 Phiếu thi (${ans}/${mockExam.items.length})`;
+      fab.classList.remove("hidden");
+      if (drawerTitle) drawerTitle.textContent = `Phiếu bài thi (${ans}/${mockExam.items.length} câu đã chọn)`;
+      if (drawerGrid) {
+        drawerGrid.innerHTML = document.getElementById("examNavigatorGrid").innerHTML;
+      }
+    } else {
+      fab.classList.add("hidden");
+      closeMobileDrawer();
+    }
+  }
+
+  function openMobileDrawer() {
+    updateMobileFabAndDrawer();
+    const dr = document.getElementById("mobileSheetDrawer");
+    if (dr) dr.classList.remove("hidden");
+  }
+
+  function closeMobileDrawer() {
+    const dr = document.getElementById("mobileSheetDrawer");
+    if (dr) dr.classList.add("hidden");
+  }
 
   let activePracticalSubtab = "de-1";
 
@@ -171,8 +237,12 @@
 
   // Navigation Tabs
   function switchTab(tabName) {
+    if (autoNextTimerId) {
+      clearTimeout(autoNextTimerId);
+      autoNextTimerId = null;
+    }
     activeTab = tabName;
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
+    document.querySelectorAll(".nav-btn, .mob-nav-item").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.tab === tabName);
     });
     document.querySelectorAll(".tab-panel").forEach((panel) => {
@@ -184,6 +254,7 @@
     if (tabName === "exam" && !mockExam.running) renderExamHistory();
     if (tabName === "practical") renderPractical();
     if (tabName === "cheatsheet") renderCheatSheets();
+    updateMobileFabAndDrawer();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -534,22 +605,36 @@
         return `<button type="button" class="${cls}" data-jump-idx="${idx}" title="Câu ${qid}">${qid}</button>`;
       })
       .join("");
+    updateMobileFabAndDrawer();
   }
 
   function handlePracticeAnswer(qid, origIdx) {
     const q = QUESTIONS_BY_ID.get(qid);
     if (!q) return;
 
+    if (autoNextTimerId) {
+      clearTimeout(autoNextTimerId);
+      autoNextTimerId = null;
+    }
+
     state.answers[qid] = origIdx;
-    if (origIdx !== q.answer) {
+    const isRight = origIdx === q.answer;
+    if (!isRight) {
       state.mistakes[qid] = (state.mistakes[qid] || 0) + 1;
-    } else if (practice.status === "wrong" && state.mistakes[qid]) {
-      // Keep visible in current render so user reads explanation, but allow 1-click removal or auto-clear next reload
     }
     saveState();
 
     if (practice.viewMode === "single") {
       renderPractice();
+      if (isRight && state.autoNext && practice.currentIndex < practice.filteredIds.length - 1) {
+        autoNextTimerId = setTimeout(() => {
+          autoNextTimerId = null;
+          if (activeTab === "practice" && practice.viewMode === "single" && practice.currentIndex < practice.filteredIds.length - 1) {
+            practice.currentIndex++;
+            renderPractice();
+          }
+        }, 850);
+      }
     } else {
       // Update just that card and sidebar pill smoothly without jumping scroll!
       const cardEl = document.getElementById(`qcard-${qid}`);
@@ -568,8 +653,9 @@
       const pill = document.querySelector(`#practiceQuestionGrid [data-jump-idx="${idx}"]`);
       if (pill) {
         pill.classList.remove("ans-correct", "ans-wrong");
-        pill.classList.add(origIdx === q.answer ? "ans-correct" : "ans-wrong");
+        pill.classList.add(isRight ? "ans-correct" : "ans-wrong");
       }
+      updateMobileFabAndDrawer();
     }
   }
 
@@ -630,17 +716,25 @@
     mockExam.presetTotal = total;
     mockExam.durationSec = durationMinutes * 60;
     mockExam.remainingSec = durationMinutes * 60;
+    mockExam.endTimestamp = Date.now() + durationMinutes * 60 * 1000;
     mockExam.items = buildSeededExamItems(code, total);
     mockExam.lastResult = null;
+    saveRunningExamSession();
 
+    launchExamTimerAndView();
+  }
+
+  function launchExamTimerAndView() {
     document.getElementById("examSetupView").classList.add("hidden");
     document.getElementById("examResultView").classList.add("hidden");
     document.getElementById("examRunningView").classList.remove("hidden");
 
     renderRunningExam();
+    updateMobileFabAndDrawer();
 
+    if (mockExam.timerId) clearInterval(mockExam.timerId);
     mockExam.timerId = setInterval(() => {
-      mockExam.remainingSec--;
+      mockExam.remainingSec = Math.max(0, Math.round((mockExam.endTimestamp - Date.now()) / 1000));
       updateExamTimerUi();
       if (mockExam.remainingSec <= 0) {
         clearInterval(mockExam.timerId);
@@ -649,6 +743,36 @@
         finishMockExam();
       }
     }, 1000);
+  }
+
+  function restoreRunningExamIfAny() {
+    try {
+      const raw = sessionStorage.getItem(ACTIVE_EXAM_KEY);
+      if (!raw) return false;
+      const saved = JSON.parse(raw);
+      if (!saved || !Array.isArray(saved.items) || !saved.endTimestamp) return false;
+      const rem = Math.round((saved.endTimestamp - Date.now()) / 1000);
+      mockExam.code = saved.code || "BK-2025";
+      mockExam.presetTotal = saved.presetTotal || saved.items.length;
+      mockExam.durationSec = saved.durationSec || 1800;
+      mockExam.endTimestamp = saved.endTimestamp;
+      mockExam.items = saved.items;
+      mockExam.running = true;
+
+      switchTab("exam");
+      if (rem <= 0) {
+        mockExam.remainingSec = 0;
+        finishMockExam();
+        showToast("⏰ Bài thi đang làm dở đã hết giờ và được tự động chấm điểm!");
+      } else {
+        mockExam.remainingSec = rem;
+        launchExamTimerAndView();
+        showToast(`🔄 Đã khôi phục bài thi Mã đề ${mockExam.code} đang làm dở!`);
+      }
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   function formatTimeMMSS(sec) {
@@ -700,6 +824,7 @@
         return `<button type="button" class="${cls}" data-exam-jump="${idx}">${idx + 1}</button>`;
       })
       .join("");
+    updateMobileFabAndDrawer();
   }
 
   function finishMockExam() {
@@ -708,6 +833,7 @@
       mockExam.timerId = null;
     }
     mockExam.running = false;
+    clearRunningExamSession();
 
     let correct = 0;
     const modStats = {};
@@ -806,9 +932,10 @@
         </div>
 
         <div style="display:flex;justify-content:center;gap:0.65rem;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary" id="btnShareScoreCard">📤 Copy Thẻ Điểm &amp; Link thách đấu bạn bè</button>
-          <button type="button" class="btn btn-secondary" id="btnBackToExamSetup">🔄 Thi mã đề khác</button>
-          <button type="button" class="btn btn-danger-soft" id="btnGoMistakesAfterExam">🎯 Vào Kho câu sai ôn lại ngay</button>
+          <button type="button" class="btn btn-primary" id="btnShareScoreCard">📤 Copy Thẻ Điểm &amp; Link thách đấu</button>
+          <button type="button" class="btn btn-secondary" id="btnDownloadScorePng">🖼️ Tải ảnh Thẻ Điểm (.PNG)</button>
+          <button type="button" class="btn btn-outline" id="btnBackToExamSetup">🔄 Thi mã đề khác</button>
+          <button type="button" class="btn btn-danger-soft" id="btnGoMistakesAfterExam">🎯 Vào Kho câu sai ôn lại</button>
         </div>
       </div>
 
@@ -836,6 +963,101 @@
           .join("")}
       </div>
     `;
+    updateMobileFabAndDrawer();
+  }
+
+  function downloadScoreCardImage(res) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1080;
+    canvas.height = 620;
+    const ctx = canvas.getContext("2d");
+
+    // Gradient background
+    const grad = ctx.createLinearGradient(0, 0, 1080, 620);
+    grad.addColorStop(0, "#0c4a6e");
+    grad.addColorStop(1, "#1e3a8a");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 1080, 620);
+
+    // Card inner panel
+    ctx.fillStyle = "#0f172a";
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(40, 40, 1000, 540, 24);
+    ctx.fill();
+    ctx.stroke();
+
+    // Header text
+    ctx.fillStyle = "#7dd3fc";
+    ctx.font = "bold 20px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText("CHỨNG NHẬN KẾT QUẢ THI THỬ – CNTT CƠ BẢN BÁCH KHOA 2025", 80, 95);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 38px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText(`Thí sinh: ${res.playerName}`, 80, 152);
+
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "22px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText(`Mã đề chung: ${res.code}   •   Thời gian làm bài: ${formatTimeMMSS(res.secondsUsed)}   •   ${res.date}`, 80, 195);
+
+    // Big Score Circle on right
+    const passed = res.score10 >= 5;
+    ctx.beginPath();
+    ctx.arc(885, 215, 92, 0, Math.PI * 2);
+    ctx.fillStyle = passed ? "rgba(22, 163, 74, 0.2)" : "rgba(220, 38, 38, 0.2)";
+    ctx.fill();
+    ctx.lineWidth = 8;
+    ctx.strokeStyle = passed ? "#4ade80" : "#f87171";
+    ctx.stroke();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 54px 'Segoe UI', Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(`${res.score10}`, 885, 222);
+    ctx.font = "bold 20px 'Segoe UI', Arial, sans-serif";
+    ctx.fillStyle = "#bae6fd";
+    ctx.fillText(`${res.correct}/${res.total} câu`, 885, 258);
+    ctx.textAlign = "left";
+
+    // 6 Modules breakdown bars
+    ctx.font = "bold 20px 'Segoe UI', Arial, sans-serif";
+    ctx.fillStyle = "#38bdf8";
+    ctx.fillText("Kết quả chi tiết theo 6 Modul:", 80, 255);
+
+    BANK.modules.forEach((m, idx) => {
+      const st = res.modStats[m.id] || { right: 0, total: 0 };
+      const pct = st.total > 0 ? st.right / st.total : 0;
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const x = 80 + col * 355;
+      const y = 290 + row * 72;
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "bold 18px 'Segoe UI', Arial, sans-serif";
+      ctx.fillText(`Modul ${m.id}: ${st.right}/${st.total} (${Math.round(pct * 100)}%)`, x, y);
+
+      ctx.fillStyle = "#1e293b";
+      ctx.beginPath();
+      ctx.roundRect(x, y + 10, 310, 14, 7);
+      ctx.fill();
+
+      ctx.fillStyle = pct >= 0.5 ? "#38bdf8" : "#f87171";
+      ctx.beginPath();
+      ctx.roundRect(x, y + 10, Math.max(10, Math.round(310 * pct)), 14, 7);
+      ctx.fill();
+    });
+
+    // Footer share url
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "19px Consolas, monospace";
+    ctx.fillText(`Thách đấu mã đề này tại: ${getBaseShareUrl()}?exam=${res.code}&n=${res.total}`, 80, 540);
+
+    const link = document.createElement("a");
+    link.download = `KetQua_${res.code}_${res.score10}d.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    showToast("🖼️ Đã tải ảnh Thẻ Điểm về máy để gửi nhóm chat!");
   }
 
   function renderExamHistory() {
@@ -1157,12 +1379,22 @@
   // EVENT DELEGATION & LISTENERS
   // =========================================================================
   function bindEvents() {
-    // Top nav tabs
+    // Top nav tabs & Mobile bottom nav tabs
     document.getElementById("mainNav").addEventListener("click", (e) => {
       const btn = e.target.closest(".nav-btn");
       if (!btn) return;
       switchTab(btn.dataset.tab);
     });
+
+    document.getElementById("mobileBottomNav").addEventListener("click", (e) => {
+      const btn = e.target.closest(".mob-nav-item");
+      if (!btn) return;
+      switchTab(btn.dataset.tab);
+    });
+
+    document.getElementById("mobileSheetFab").addEventListener("click", openMobileDrawer);
+    document.getElementById("mobileDrawerCloseBtn").addEventListener("click", closeMobileDrawer);
+    document.getElementById("mobileDrawerBackdrop").addEventListener("click", closeMobileDrawer);
 
     document.getElementById("brandLink").addEventListener("click", (e) => {
       e.preventDefault();
@@ -1289,6 +1521,20 @@
       renderPractice();
     });
 
+    const autoNextChk = document.getElementById("chkAutoNext");
+    if (autoNextChk) {
+      autoNextChk.checked = !!state.autoNext;
+      autoNextChk.addEventListener("change", (e) => {
+        state.autoNext = e.target.checked;
+        saveState();
+        showToast(
+          state.autoNext
+            ? "⚡ Đã bật: Tự qua câu mới sau 0.85s khi bạn chọn Đúng!"
+            : "Đã tắt tự động chuyển câu."
+        );
+      });
+    }
+
     document.getElementById("btnModeSingle").addEventListener("click", () => {
       practice.viewMode = "single";
       document.getElementById("btnModeSingle").classList.add("active");
@@ -1351,8 +1597,10 @@
       if (confirm("Thoát bài thi thử hiện tại (kết quả chưa nộp sẽ bị hủy)?")) {
         if (mockExam.timerId) clearInterval(mockExam.timerId);
         mockExam.running = false;
+        clearRunningExamSession();
         document.getElementById("examRunningView").classList.add("hidden");
         document.getElementById("examSetupView").classList.remove("hidden");
+        updateMobileFabAndDrawer();
         renderExamHistory();
       }
     });
@@ -1434,6 +1682,7 @@
           const itemIdx = mockExam.items.findIndex((it) => it.qid === qid);
           if (itemIdx !== -1) {
             mockExam.items[itemIdx].pickedOrigIdx = origIdx;
+            saveRunningExamSession();
             const slot = document.getElementById(`exam-slot-${itemIdx}`);
             if (slot) {
               slot.innerHTML = buildQuestionCardHtml(QUESTIONS_BY_ID.get(qid), {
@@ -1523,6 +1772,7 @@
       if (jumpPill) {
         const idx = Number(jumpPill.dataset.jumpIdx);
         practice.currentIndex = idx;
+        closeMobileDrawer();
         if (practice.viewMode === "single") {
           renderPractice();
         } else {
@@ -1540,6 +1790,7 @@
         const item = mockExam.items.find((it) => it.qid === qid);
         if (item) {
           item.flagged = !item.flagged;
+          saveRunningExamSession();
           flagBtn.classList.toggle("starred", item.flagged);
           flagBtn.textContent = item.flagged ? "🚩 Đã đặt cờ" : "🚩 Đặt cờ xem lại";
           updateExamProgressAndNav();
@@ -1549,8 +1800,14 @@
 
       const examJump = e.target.closest("[data-exam-jump]");
       if (examJump) {
+        closeMobileDrawer();
         const slot = document.getElementById(`exam-slot-${examJump.dataset.examJump}`);
         if (slot) slot.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      if (e.target.closest("#btnDownloadScorePng") && mockExam.lastResult) {
+        downloadScoreCardImage(mockExam.lastResult);
         return;
       }
 
@@ -1687,5 +1944,14 @@
   applyTheme();
   recomputePracticeList(false);
   bindEvents();
-  applyUrlParams();
+  if (!restoreRunningExamIfAny()) {
+    applyUrlParams();
+  }
+
+  // Register PWA Service Worker for Offline Exam Waiting-Room Study
+  if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
 })();

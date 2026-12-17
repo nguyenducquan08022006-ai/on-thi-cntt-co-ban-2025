@@ -1500,14 +1500,159 @@ kbd {
 .text-muted { color: var(--text-muted); }
 .text-sm { font-size: 0.82rem; }
 
+/* Mobile Bottom Nav & Floating Answer Sheet Drawer */
+.mobile-bottom-nav {
+  display: none;
+}
+
+.mobile-sheet-fab {
+  display: none;
+}
+
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.mobile-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+}
+
+.mobile-drawer-panel {
+  position: relative;
+  z-index: 2;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 18px 18px 0 0;
+  padding: 1.1rem 1rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
+  max-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.25);
+  animation: slideUpDrawer 0.18s ease-out;
+}
+
+@keyframes slideUpDrawer {
+  from { transform: translateY(40px); opacity: 0.5; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.mobile-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.mobile-drawer-grid {
+  max-height: 52vh;
+  grid-template-columns: repeat(6, 1fr);
+}
+
 /* Responsive Mobile First Refinements */
 @media (max-width: 980px) {
   .hero-card { grid-template-columns: 1fr; }
   .modules-grid { grid-template-columns: repeat(2, 1fr); }
   .practice-layout { grid-template-columns: 1fr; }
-  .practice-sidebar { position: static; }
+  .practice-sidebar { display: none; }
   .filter-row { grid-template-columns: 1fr; }
   .cheatsheet-grid { grid-template-columns: 1fr; }
+
+  .mobile-sheet-fab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    position: fixed;
+    right: 1rem;
+    bottom: 1.1rem;
+    z-index: 120;
+    padding: 0.68rem 1.05rem;
+    border-radius: 99px;
+    border: 1px solid var(--primary-border);
+    background: #0284c7;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.42);
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-nav {
+    display: none;
+  }
+
+  .main-content {
+    padding-bottom: 5.5rem;
+  }
+
+  .footer {
+    padding-bottom: calc(4.8rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 130;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 0.35rem 0.25rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.08);
+  }
+
+  .mob-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    padding: 0.28rem 0.1rem;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .mob-nav-ico {
+    font-size: 1.15rem;
+    line-height: 1.1;
+  }
+
+  .mob-nav-lbl {
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .mob-nav-item.active {
+    color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  .mobile-sheet-fab {
+    bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .toast-container {
+    bottom: calc(4.8rem + env(safe-area-inset-bottom, 0px));
+    left: 1rem;
+    right: 1rem;
+  }
 }
 
 @media (max-width: 640px) {
@@ -1516,6 +1661,6 @@ kbd {
   }
   .hide-sm { display: none; }
   .hero-info h1 { font-size: 1.35rem; }
-  .q-grid { grid-template-columns: repeat(7, 1fr); }
+  .q-grid { grid-template-columns: repeat(6, 1fr); }
   .exam-sticky-bar { flex-wrap: wrap; justify-content: center; }
 }

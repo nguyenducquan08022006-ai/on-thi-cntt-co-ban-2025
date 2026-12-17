@@ -23,9 +23,9 @@ window.PRACTICAL_DATA = {
         ]
       },
       images: [
-        { src: "assets/exams/de1_p1.png", caption: "Trang 75: Phần I - Windows & PowerPoint" },
-        { src: "assets/exams/de1_p2.png", caption: "Trang 76: Phần II - Microsoft Word" },
-        { src: "assets/exams/de1_p3.png", caption: "Trang 77: Phần III - Microsoft Excel" }
+        { src: "assets/exams/de1_p1.webp", caption: "Trang 75: Phần I - Windows & PowerPoint" },
+        { src: "assets/exams/de1_p2.webp", caption: "Trang 76: Phần II - Microsoft Word" },
+        { src: "assets/exams/de1_p3.webp", caption: "Trang 77: Phần III - Microsoft Excel" }
       ],
       sections: [
         {
@@ -109,9 +109,9 @@ window.PRACTICAL_DATA = {
         ]
       },
       images: [
-        { src: "assets/exams/de2_p1.png", caption: "Trang 78: Phần I - Windows & PowerPoint" },
-        { src: "assets/exams/de2_p2.png", caption: "Trang 79: Phần II - Microsoft Word" },
-        { src: "assets/exams/de2_p3.png", caption: "Trang 80: Phần III - Microsoft Excel" }
+        { src: "assets/exams/de2_p1.webp", caption: "Trang 78: Phần I - Windows & PowerPoint" },
+        { src: "assets/exams/de2_p2.webp", caption: "Trang 79: Phần II - Microsoft Word" },
+        { src: "assets/exams/de2_p3.webp", caption: "Trang 80: Phần III - Microsoft Excel" }
       ],
       sections: [
         {
@@ -198,9 +198,9 @@ window.PRACTICAL_DATA = {
         ]
       },
       images: [
-        { src: "assets/exams/de3_p1.png", caption: "Trang 81: Phần I - Windows & PowerPoint" },
-        { src: "assets/exams/de3_p2.png", caption: "Trang 82: Phần II - Microsoft Word" },
-        { src: "assets/exams/de3_p3.png", caption: "Trang 83: Phần III - Microsoft Excel" }
+        { src: "assets/exams/de3_p1.webp", caption: "Trang 81: Phần I - Windows & PowerPoint" },
+        { src: "assets/exams/de3_p2.webp", caption: "Trang 82: Phần II - Microsoft Word" },
+        { src: "assets/exams/de3_p3.webp", caption: "Trang 83: Phần III - Microsoft Excel" }
       ],
       sections: [
         {
@@ -284,9 +284,9 @@ window.PRACTICAL_DATA = {
         ]
       },
       images: [
-        { src: "assets/exams/de4_p1.png", caption: "Trang 84: Phần I - Windows & PowerPoint" },
-        { src: "assets/exams/de4_p2.png", caption: "Trang 85: Phần II - Microsoft Word" },
-        { src: "assets/exams/de4_p3.png", caption: "Trang 86: Phần III - Microsoft Excel" }
+        { src: "assets/exams/de4_p1.webp", caption: "Trang 84: Phần I - Windows & PowerPoint" },
+        { src: "assets/exams/de4_p2.webp", caption: "Trang 85: Phần II - Microsoft Word" },
+        { src: "assets/exams/de4_p3.webp", caption: "Trang 86: Phần III - Microsoft Excel" }
       ],
       sections: [
         {

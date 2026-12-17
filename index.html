@@ -3,8 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ôn Thi CNTT Cơ Bản 2025 – ĐH Bách Khoa TP.HCM (300 Câu + Giải Thích & Đề Mẫu)</title>
+  <title>Ôn Thi CNTT Cơ Bản 2025 – ĐH Bách Khoa TP.HCM (300 Câu + Giải Thích &amp; Đề Mẫu)</title>
   <meta name="description" content="Website ôn luyện Chứng chỉ Ứng dụng CNTT Cơ bản (Bách Khoa 2025): Trọn bộ 300 câu trắc nghiệm có giải thích chi tiết từng câu, cảnh báo bẫy đáp án, thi thử chung mã đề với bạn bè và lời giải 4 đề thực hành mẫu." />
+  <meta name="theme-color" content="#0369a1" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- OpenGraph / Zalo / Messenger / Facebook Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:url" content="https://nguyenducquan08022006-ai.github.io/on-thi-cntt-co-ban-2025/" />
+  <meta property="og:title" content="Ôn Thi CNTT Cơ Bản Bách Khoa 2025 – 300 Câu Có Giải Thích &amp; 4 Đề Mẫu" />
+  <meta property="og:description" content="Luyện 300 câu trắc nghiệm có giải thích ngay khi chọn sai, cảnh báo 10 câu bẫy đáp án trường, tạo mã đề thách đấu bạn bè và tải 4 file Excel thực hành." />
+  <meta property="og:image" content="https://nguyenducquan08022006-ai.github.io/on-thi-cntt-co-ban-2025/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ôn Thi CNTT Cơ Bản Bách Khoa 2025 (300 Câu + 4 Đề Thực Hành)" />
+  <meta name="twitter:image" content="https://nguyenducquan08022006-ai.github.io/on-thi-cntt-co-ban-2025/assets/og-cover.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -155,6 +172,10 @@
             <label class="toggle-chip">
               <input type="checkbox" id="chkAlwaysShowExp" />
               <span>💡 Luôn mở sẵn giải thích</span>
+            </label>
+            <label class="toggle-chip" title="Tự động chuyển sang câu kế tiếp sau 0.85 giây khi bạn chọn ĐÚNG (nếu chọn sai sẽ dừng lại để bạn xem giải thích)">
+              <input type="checkbox" id="chkAutoNext" />
+              <span>⚡ Tự qua câu khi Đúng</span>
             </label>
           </div>
 
@@ -330,6 +351,53 @@
 
   <!-- Toast Notification -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Floating Mobile Answer Sheet Button & Slide-up Drawer -->
+  <button type="button" id="mobileSheetFab" class="mobile-sheet-fab hidden" aria-label="Mở phiếu câu hỏi">
+    📋 Phiếu câu hỏi
+  </button>
+
+  <div id="mobileSheetDrawer" class="mobile-drawer hidden" role="dialog" aria-modal="true" aria-label="Phiếu câu hỏi">
+    <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-header">
+        <div>
+          <strong id="mobileDrawerTitle">Phiếu câu hỏi</strong>
+          <div class="sidebar-legend">
+            <span><i class="dot dot-correct"></i>Đúng</span>
+            <span><i class="dot dot-wrong"></i>Sai</span>
+            <span><i class="dot dot-trap"></i>Lưu ý</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline" id="mobileDrawerCloseBtn">Đóng ✕</button>
+      </div>
+      <div class="q-grid mobile-drawer-grid" id="mobileDrawerGrid"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Fixed Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Điều hướng di động">
+    <button type="button" class="mob-nav-item active" data-tab="dashboard">
+      <span class="mob-nav-ico">🏠</span>
+      <span class="mob-nav-lbl">Tổng quan</span>
+    </button>
+    <button type="button" class="mob-nav-item" data-tab="practice">
+      <span class="mob-nav-ico">✍️</span>
+      <span class="mob-nav-lbl">300 Câu</span>
+    </button>
+    <button type="button" class="mob-nav-item" data-tab="exam">
+      <span class="mob-nav-ico">⏱️</span>
+      <span class="mob-nav-lbl">Thi thử</span>
+    </button>
+    <button type="button" class="mob-nav-item" data-tab="practical">
+      <span class="mob-nav-ico">💻</span>
+      <span class="mob-nav-lbl">4 Đề mẫu</span>
+    </button>
+    <button type="button" class="mob-nav-item" data-tab="cheatsheet">
+      <span class="mob-nav-ico">📚</span>
+      <span class="mob-nav-lbl">Tra cứu</span>
+    </button>
+  </nav>
 
   <footer class="footer">
     <div class="container footer-inner">
