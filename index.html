@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi CNTT Cơ Bản 2025 – ĐH Bách Khoa TP.HCM (300 Câu + Giải Thích & Đề Mẫu)</title>
+  <meta name="description" content="Website ôn luyện Chứng chỉ Ứng dụng CNTT Cơ bản (Bách Khoa 2025): Trọn bộ 300 câu trắc nghiệm có giải thích chi tiết từng câu, cảnh báo bẫy đáp án, thi thử chung mã đề với bạn bè và lời giải 4 đề thực hành mẫu." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#dashboard" class="brand" id="brandLink">
+        <div class="brand-badge">BK</div>
+        <div class="brand-text">
+          <span class="brand-title">Ôn Thi CNTT Cơ Bản <span class="year-pill">2025</span></span>
+          <span class="brand-sub">300 câu có giải thích • 4 Đề thực hành mẫu</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
+        <button class="nav-btn active" data-tab="dashboard">
+          <span class="nav-icon">🏠</span><span>Tổng quan</span>
+        </button>
+        <button class="nav-btn" data-tab="practice">
+          <span class="nav-icon">✍️</span><span>Luyện 300 câu</span>
+        </button>
+        <button class="nav-btn" data-tab="exam">
+          <span class="nav-icon">⏱️</span><span>Thi thử &amp; Thách đấu</span>
+        </button>
+        <button class="nav-btn" data-tab="practical">
+          <span class="nav-icon">💻</span><span>Giải 4 Đề mẫu</span>
+        </button>
+        <button class="nav-btn" data-tab="cheatsheet">
+          <span class="nav-icon">📚</span><span>Cẩm nang &amp; Tra cứu</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="shareSiteBtn" title="Chia sẻ web cho bạn bè">
+          <span>🔗</span><span class="hide-sm">Chia sẻ</span>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng Tối">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container main-content">
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel active">
+      <div class="hero-card">
+        <div class="hero-info">
+          <div class="hero-eyebrow">TRUNG TÂM KỸ THUẬT ĐIỆN TOÁN – ĐH BÁCH KHOA ĐHQG-HCM</div>
+          <h1>Chinh phục Chứng chỉ Ứng dụng CNTT Cơ bản</h1>
+          <p>
+            Trọn bộ <strong>300 câu trắc nghiệm gốc (6 Modul)</strong> kèm giải thích dễ hiểu ngay khi chọn sai, cảnh báo riêng các câu có <strong>lưu ý đáp án gốc của trường</strong>, cùng lời giải từng bước <strong>4 đề thực hành Word – Excel – PowerPoint – Windows</strong>.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn btn-primary" id="heroStartPractice">🚀 Vào luyện câu hỏi ngay</button>
+            <button class="btn btn-secondary" id="heroStartExam">⏱️ Thi thử 30 câu (Chuẩn đề)</button>
+            <button class="btn btn-warning-soft" id="heroTrapQuestions">⚠️ Xem 10 câu bẫy đáp án trường</button>
+          </div>
+        </div>
+        <div class="hero-stats-box" id="dashboardStatsBox">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Quick Mistake / Friends Code Row -->
+      <div class="quick-grid">
+        <div class="card quick-card mistake-banner" id="mistakeBannerCard">
+          <div>
+            <h3>🎯 Kho câu hay sai của bạn</h3>
+            <p id="mistakeSummaryText">Hệ thống tự động lưu lại mọi câu bạn làm sai để ôn tập dứt điểm.</p>
+          </div>
+          <div class="quick-card-actions">
+            <button class="btn btn-danger-soft" id="btnReviewMistakes">Ôn lại câu sai (<span id="mistakeCountBadge">0</span>)</button>
+            <button class="btn btn-outline" id="btnReviewStarred">⭐ Đã đánh dấu (<span id="starredCountBadge">0</span>)</button>
+          </div>
+        </div>
+
+        <div class="card quick-card friend-banner">
+          <div>
+            <h3>🤝 Làm chung đề với bạn bè</h3>
+            <p>Nhập mã đề bạn bè gửi (VD: <code>BK-2025</code>) để cùng làm chính xác một bộ đề và so điểm!</p>
+          </div>
+          <div class="friend-code-form">
+            <input type="text" id="quickJoinCodeInput" class="input" placeholder="Nhập mã đề (VD: NHOM1)" maxlength="24" />
+            <button class="btn btn-primary" id="btnQuickJoinExam">Vào thi</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>Lộ trình 6 Modul Trắc nghiệm (300 câu)</h2>
+        <button class="btn-text-danger" id="btnResetProgress" title="Xóa lịch sử làm bài trên trình duyệt này">↺ Đặt lại tiến độ</button>
+      </div>
+      <div class="modules-grid" id="modulesGrid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- TAB 2: PRACTICE 300 QUESTIONS -->
+    <section id="tab-practice" class="tab-panel">
+      <div class="card filter-bar">
+        <div class="filter-row">
+          <div class="filter-group">
+            <label for="moduleSelect">Chọn phần học</label>
+            <select id="moduleSelect" class="select">
+              <option value="all">Tất cả 6 Modul (300 câu)</option>
+              <option value="1">Modul 1: Kiến thức CNTT cơ bản (1–50)</option>
+              <option value="2">Modul 2: Sử dụng máy tính Windows (51–100)</option>
+              <option value="3">Modul 3: Sử dụng Internet cơ bản (101–150)</option>
+              <option value="4">Modul 4: Xử lý văn bản MS Word (151–200)</option>
+              <option value="5">Modul 5: Bảng tính MS Excel (201–250)</option>
+              <option value="6">Modul 6: Trình chiếu MS PowerPoint (251–300)</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="statusFilter">Bộ lọc thông minh</label>
+            <select id="statusFilter" class="select">
+              <option value="all">Tất cả câu hỏi</option>
+              <option value="unanswered">Chưa làm</option>
+              <option value="wrong">Đang làm sai ❌</option>
+              <option value="starred">Đã đánh dấu ⭐</option>
+              <option value="trap">Có lưu ý đáp án trường ⚠️</option>
+              <option value="image">Câu hỏi có hình ảnh 🖼️</option>
+            </select>
+          </div>
+
+          <div class="filter-group search-group">
+            <label for="practiceSearchInput">Lọc nhanh theo từ khóa / số câu</label>
+            <input type="search" id="practiceSearchInput" class="input" placeholder="Gõ số câu (vd: 228) hoặc từ khóa (VLOOKUP, F5...)" />
+          </div>
+        </div>
+
+        <div class="filter-options-row">
+          <div class="toggles-wrap">
+            <label class="toggle-chip">
+              <input type="checkbox" id="chkShuffleQuestions" />
+              <span>🔀 Đảo thứ tự câu</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="chkShuffleOptions" />
+              <span>🎲 Đảo đáp án A/B/C/D</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="chkAlwaysShowExp" />
+              <span>💡 Luôn mở sẵn giải thích</span>
+            </label>
+          </div>
+
+          <div class="view-mode-switch" role="group" aria-label="Chế độ xem">
+            <button class="mode-pill active" id="btnModeSingle" data-view="single">Từng câu (Phím tắt)</button>
+            <button class="mode-pill" id="btnModeList" data-view="list">Danh sách cuộn</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="practice-layout" id="practiceLayout">
+        <!-- Left/Main Quiz Area -->
+        <div class="practice-main" id="practiceMainArea">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Right Question Map Sidebar -->
+        <aside class="practice-sidebar card" id="practiceSidebar">
+          <div class="sidebar-head">
+            <div>
+              <strong id="sidebarCountLabel">Danh sách câu</strong>
+              <div class="sidebar-legend">
+                <span><i class="dot dot-correct"></i>Đúng</span>
+                <span><i class="dot dot-wrong"></i>Sai</span>
+                <span><i class="dot dot-trap"></i>Lưu ý</span>
+              </div>
+            </div>
+            <button class="btn btn-sm btn-outline" id="btnRedoCurrentSet" title="Xóa lựa chọn tạm của bộ lọc hiện tại để làm lại">Làm lại lượt này</button>
+          </div>
+          <div class="q-grid" id="practiceQuestionGrid">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="keyboard-hint hide-sm">
+            ⌨️ <strong>Mẹo máy tính:</strong> Phím <kbd>1</kbd>–<kbd>4</kbd> chọn đáp án • <kbd>←</kbd> <kbd>→</kbd> chuyển câu • <kbd>S</kbd> đánh dấu sao.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: MOCK EXAM & CHALLENGE FRIENDS -->
+    <section id="tab-exam" class="tab-panel">
+      <!-- Exam Setup View -->
+      <div id="examSetupView" class="exam-setup-wrap">
+        <div class="card exam-setup-card">
+          <div class="exam-setup-header">
+            <span class="badge badge-blue">CHẾ ĐỘ PHÒNG THI &amp; THÁCH ĐẤU NHÓM</span>
+            <h2>Thi thử Trắc nghiệm CNTT Cơ bản</h2>
+            <p>Câu hỏi được bốc cân bằng từ cả 6 Modul. Bạn có thể tạo <strong>Mã đề chung</strong> gửi vào nhóm chat để bạn bè cùng giải chính xác một đề và đọ điểm!</p>
+          </div>
+
+          <div class="exam-presets" id="examPresets">
+            <label class="preset-card active">
+              <input type="radio" name="examPreset" value="30" checked />
+              <div class="preset-title">🏆 Đề Chuẩn Thi Thật</div>
+              <div class="preset-meta"><strong>30 câu</strong> • 30 phút</div>
+              <div class="preset-desc">Mỗi Modul 5 câu (Chuẩn cấu trúc đề thi)</div>
+            </label>
+            <label class="preset-card">
+              <input type="radio" name="examPreset" value="60" />
+              <div class="preset-title">🔥 Đề Tổng Hợp Sâu</div>
+              <div class="preset-meta"><strong>60 câu</strong> • 45 phút</div>
+              <div class="preset-desc">Mỗi Modul 10 câu (Rà soát toàn diện)</div>
+            </label>
+            <label class="preset-card">
+              <input type="radio" name="examPreset" value="18" />
+              <div class="preset-title">⚡ Đề Đấu Nhanh</div>
+              <div class="preset-meta"><strong>18 câu</strong> • 15 phút</div>
+              <div class="preset-desc">Mỗi Modul 3 câu (So tài nhanh với bạn)</div>
+            </label>
+          </div>
+
+          <div class="exam-form-grid">
+            <div class="filter-group">
+              <label for="examPlayerName">Tên hiển thị trên bảng kết quả (tùy chọn)</label>
+              <input type="text" id="examPlayerName" class="input" placeholder="VD: Minh Bách Khoa" maxlength="30" />
+            </div>
+            <div class="filter-group">
+              <label for="examSeedCode">Mã đề (Gửi mã này cho bạn bè để cùng làm 1 đề)</label>
+              <div class="seed-input-row">
+                <input type="text" id="examSeedCode" class="input mono-input" value="BK-2025" maxlength="24" />
+                <button class="btn btn-outline" type="button" id="btnRandomSeed" title="Đổi mã đề ngẫu nhiên mới">🎲 Mã mới</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="exam-setup-actions">
+            <button class="btn btn-primary btn-lg" id="btnStartMockExam">▶️ Bắt đầu làm bài thi</button>
+            <button class="btn btn-secondary" id="btnCopyExamInvite">🔗 Copy link rủ bạn cùng giải mã đề này</button>
+          </div>
+        </div>
+
+        <!-- Recent Exam History -->
+        <div class="card exam-history-card" id="examHistoryCard">
+          <h3>📊 Lịch sử các lần thi thử gần đây</h3>
+          <div id="examHistoryList"></div>
+        </div>
+      </div>
+
+      <!-- Active Running Exam View -->
+      <div id="examRunningView" class="hidden">
+        <div class="card exam-sticky-bar">
+          <div class="exam-bar-left">
+            <span class="badge badge-blue" id="runningExamCodeBadge">Mã đề: BK-2025</span>
+            <span class="exam-progress-text" id="runningExamProgress">Đã chọn: 0/30</span>
+          </div>
+          <div class="exam-timer" id="examTimerDisplay">30:00</div>
+          <div class="exam-bar-right">
+            <button class="btn btn-outline btn-sm" id="btnCancelExam">Thoát</button>
+            <button class="btn btn-primary" id="btnSubmitExam">Nộp bài chấm điểm</button>
+          </div>
+        </div>
+
+        <div class="practice-layout">
+          <div class="practice-main" id="examQuestionsContainer"></div>
+          <aside class="practice-sidebar card exam-nav-sidebar">
+            <div class="sidebar-head">
+              <strong>Phiếu trả lời</strong>
+              <span class="text-muted text-sm">Bấm số để nhảy câu</span>
+            </div>
+            <div class="q-grid" id="examNavigatorGrid"></div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Exam Result View -->
+      <div id="examResultView" class="hidden">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- TAB 4: PRACTICAL & 4 MOCK EXAMS -->
+    <section id="tab-practical" class="tab-panel">
+      <div class="section-intro card">
+        <div>
+          <span class="badge badge-blue">PHẦN THỰC HÀNH (100 – 120 PHÚT)</span>
+          <h2>Lời giải chi tiết 4 Đề thi Thực hành Mẫu &amp; 14 Bài tập Excel</h2>
+          <p>Bấm vào từng đề để xem <strong>ảnh đề gốc trích từ PDF</strong> (nhấp vào ảnh để phóng to) cùng <strong>công thức Excel chuẩn từng ô có nút Copy</strong> và mẹo thao tác Windows, Word, PowerPoint ăn trọn điểm.</p>
+        </div>
+        <div class="subtab-pills" id="practicalSubtabs">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div id="practicalContentArea">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- TAB 5: CHEAT SHEETS & QUICK LOOKUP -->
+    <section id="tab-cheatsheet" class="tab-panel">
+      <div class="card lookup-hero">
+        <h2>🔍 Tra cứu siêu tốc Ngân hàng 300 câu hỏi &amp; Cẩm nang cô đọng</h2>
+        <p>Gõ bất kỳ từ khóa nào (ví dụ: <code>VLOOKUP</code>, <code>Dropcap</code>, <code>Bcc</code>, <code>Taskbar</code>, <code>Slide Master</code>, <code>1997</code>...) để xem ngay đáp án và lời giải.</p>
+        <input type="search" id="globalLookupInput" class="input input-lg" placeholder="Nhập từ khóa câu hỏi hoặc đáp án cần tra cứu..." />
+        <div id="globalLookupResults" class="lookup-results"></div>
+      </div>
+
+      <div class="cheatsheet-grid" id="cheatsheetGrid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Image Lightbox Modal -->
+  <div id="imageModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Đóng">✕</button>
+      <img id="modalImg" src="" alt="Hình minh họa phóng to" />
+      <div id="modalCaption" class="modal-caption"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Ôn Thi Chứng Chỉ Ứng Dụng CNTT Cơ Bản (2025)</strong> • Biên soạn theo tài liệu thực hành &amp; 300 câu trắc nghiệm ĐH Bách Khoa – ĐHQG-HCM.
+      </div>
+      <div class="text-muted">
+        Dữ liệu tiến độ tự động lưu trên trình duyệt của bạn • Chia sẻ link dễ dàng cho bạn bè cùng học.
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/questions.js"></script>
+  <script src="data/practical_guides.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
